@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-	const registrationBtn = document.getElementById('info-button')
+	const registrationBtn = document.getElementById('registartion-button')
 	const redirectUrl = 'https://blackseapatternsfest.azurewebsites.net/'
 
 	if (!registrationBtn) return
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 			loader.setAttribute('aria-label', 'Loading page')
 			loader.innerHTML = `
 				<video class="site-loader__video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback aria-hidden="true">
-					<source src="wwwroot/02177274386663000000000000000000000ffffc0a8ac5dd6ec27.webm" type="video/webm" />
+					<source src="/BlackSeaPatternsTheme/Assets/02177274386663000000000000000000000ffffc0a8ac5dd6ec27.webm" type="video/webm" />
 				</video>
 				<p class="site-loader__text">Loading...</p>
 			`
