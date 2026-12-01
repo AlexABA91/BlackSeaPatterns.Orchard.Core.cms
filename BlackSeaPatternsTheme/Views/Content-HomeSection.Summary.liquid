@@ -19,7 +19,7 @@
 						<h1 class="event-title">{{item.HomeSectionText.DescriptionField2.Text}}</h1>
 						<img src="{{ "~/BlackSeaPatternsTheme/Assets/img/tild.png" | href }}" alt="Tild" class="tild-right" />
 					</div>
-					<p class="event-date">{{item.HomeSectionText.FestDate.Text}}</p>
+					<p class="event-date">{{ Site.Properties.FestivalSettings.FestivalSettings.FestivalDate.Text }}</p>
 					<p class="event-location">{{item.HomeSectionText.CityField.Text}}</p>
 				{% endfor %}
 				</div>

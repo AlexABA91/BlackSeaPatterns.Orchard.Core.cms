@@ -7,6 +7,22 @@ document.addEventListener('DOMContentLoaded', function () {
 	const sections = document.querySelectorAll('.section')
 	const anchorLinks = document.querySelectorAll('.nav-anchor')
 
+	if (navContainer && burgerButton) {
+		burgerButton.addEventListener('click', () => {
+			navContainer.classList.add('open')
+			burgerButton.style.display = 'none'
+		})
+	}
+
+	if (navContainer && closeButton) {
+		closeButton.addEventListener('click', () => {
+			navContainer.classList.remove('open')
+			if (burgerButton) {
+				burgerButton.style.display = 'flex'
+			}
+		})
+	}
+
 	if (sections.length > 0) {
 		let currentIndex = 0
 		let isScrolling = false
@@ -68,10 +84,11 @@ document.addEventListener('DOMContentLoaded', function () {
 		const observer = new IntersectionObserver((entries) => {
 			entries.forEach(entry => {
 				if (entry.isIntersecting) {
-					const index = Array.from(sections).indexOf(entry.target)
+					const section = entry.target
+					const index = Array.from(sections).indexOf(section)
 					if (index !== -1) {
 						currentIndex = index
-						updateActiveMenuItem(index)
+						updateActiveMenuItem(section.id)
 					}
 				}
 			})
@@ -79,44 +96,35 @@ document.addEventListener('DOMContentLoaded', function () {
 
 		sections.forEach(section => observer.observe(section))
 
-		function updateActiveMenuItem(activeIndex) {
-			anchorLinks.forEach((link, idx) => {
-				if (idx === activeIndex) {
-					link.classList.add('active')
-				} else {
-					link.classList.remove('active')
-				}
+		function updateActiveMenuItem(activeSectionId) {
+			anchorLinks.forEach(link => {
+				link.classList.toggle('active', link.dataset.bsTarget === '#' + activeSectionId)
 			})
 		}
 
 		// Обработчики кликов по меню
-		anchorLinks.forEach((link, index) => {
+		anchorLinks.forEach(link => {
 			link.addEventListener('click', (e) => {
-				const href = link.getAttribute('href')
-				if (href.includes('#')) {
-					const targetId = link.dataset.bsTarget
-					if (document.querySelector(targetId)) {
-						e.preventDefault()
-						scrollToSection(index)
+				const targetId = link.dataset.bsTarget
+				if (!targetId) return
 
-						if (window.innerWidth <= 768) {
-							navContainer.classList.remove('open')
-							burgerButton.style.display = 'flex'
-						}
+				const targetIndex = Array.from(sections).findIndex(
+					section => '#' + section.id === targetId
+				)
+				if (targetIndex < 0) return
+
+				e.preventDefault()
+				scrollToSection(targetIndex)
+
+				if (window.innerWidth <= 768) {
+					navContainer?.classList.remove('open')
+					if (burgerButton) {
+						burgerButton.style.display = 'flex'
 					}
 				}
 			})
 		})
 
-		// Логика бургер-меню
-		burgerButton.addEventListener('click', () => {
-			navContainer.classList.add('open')
-			burgerButton.style.display = 'none'
-		})
 
-		closeButton.addEventListener('click', () => {
-			navContainer.classList.remove('open')
-			burgerButton.style.display = 'flex'
-		})
 	}
 })

@@ -793,7 +793,15 @@ html.no-scroll .orientation-warning {
 			display: flex;
 			flex-direction: row;
 			width: max-content;
-			animation: scroll 30s linear infinite;
+			animation: scroll var(--marquee-duration, 30s) linear infinite;
+		}
+
+		.marquee-half,
+		.marquee-sequence {
+			display: flex;
+			flex-direction: row;
+			flex: 0 0 auto;
+			width: max-content;
 		}
 
 		.jury-track-image-background,
@@ -1419,11 +1427,6 @@ html.no-scroll .orientation-warning {
 				border-radius: 15px;
 			}
 
-			.jury-track,
-			.organizers-track,
-			.sponsors-track {
-				animation: scroll 20s linear infinite;
-			}
 
 				.jury-track h3,
 				.organizers-track h3 {
